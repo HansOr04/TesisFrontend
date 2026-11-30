@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { useState } from "react";
+import { I18nProvider } from "@/shared/i18n/i18n";
 import { KpiScoreRow } from "./kpi-score-row";
 
 const t = (key: string) => key;
@@ -137,5 +139,77 @@ describe("KpiScoreRow (FE3-B03)", () => {
     expect(
       screen.queryByText("app.assessment.organizational.improveObservation")
     ).not.toBeInTheDocument();
+  });
+
+  describe("al cambiar una nota ya puesta", () => {
+    function Harness({ onChange }: { onChange: (...args: unknown[]) => void }) {
+      const [value, setValue] = useState({
+        score: 5 as number | null,
+        observation: "Faltan las actas de asamblea.",
+      });
+      return (
+        <I18nProvider>
+          <KpiScoreRow
+            indicatorId="i1"
+            number={1}
+            code="KPI 1.1"
+            name="KPI 1"
+            score={value.score}
+            observation={value.observation}
+            manualCritical={false}
+            t={t}
+            onChange={(id, score, observation, critical) => {
+              onChange(id, score, observation, critical);
+              setValue({ score, observation });
+            }}
+          />
+          <output data-testid="observation">{value.observation}</output>
+        </I18nProvider>
+      );
+    }
+
+    it("vacía la observación y deja recuperarla", () => {
+      const onChange = vi.fn();
+      render(<Harness onChange={onChange} />);
+      fireEvent.click(screen.getByText("KPI 1"));
+
+      fireEvent.click(screen.getByText("9"));
+      expect(onChange).toHaveBeenLastCalledWith("i1", 9, "", false);
+      expect(screen.getByText(/de 5 a 9/)).toBeInTheDocument();
+
+      fireEvent.click(screen.getByText("Recuperar la observación anterior"));
+      expect(onChange).toHaveBeenLastCalledWith(
+        "i1",
+        9,
+        "Faltan las actas de asamblea.",
+        false
+      );
+      expect(screen.getByTestId("observation")).toHaveTextContent(
+        "Faltan las actas de asamblea."
+      );
+      expect(screen.queryByText(/de 5 a 9/)).not.toBeInTheDocument();
+    });
+
+    it("recuerda la nota y el texto originales tras varios cambios", () => {
+      render(<Harness onChange={vi.fn()} />);
+      fireEvent.click(screen.getByText("KPI 1"));
+      fireEvent.click(screen.getByText("9"));
+      fireEvent.click(screen.getByText("7"));
+      expect(screen.getByText(/de 5 a 7/)).toBeInTheDocument();
+      fireEvent.click(screen.getByText("Recuperar la observación anterior"));
+      expect(screen.getByTestId("observation")).toHaveTextContent(
+        "Faltan las actas de asamblea."
+      );
+    });
+
+    it("no muestra el aviso al escribir una observación nueva", () => {
+      render(<Harness onChange={vi.fn()} />);
+      fireEvent.click(screen.getByText("KPI 1"));
+      fireEvent.click(screen.getByText("9"));
+      fireEvent.change(screen.getByRole("textbox"), {
+        target: { value: "Ya presentaron las actas." },
+      });
+      expect(screen.queryByText(/de 5 a 9/)).not.toBeInTheDocument();
+    });
   });
 });

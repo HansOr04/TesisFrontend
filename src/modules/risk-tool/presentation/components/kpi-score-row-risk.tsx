@@ -7,6 +7,10 @@ import { cn } from "@/shared/lib/utils";
 import { AlertTriangle, Sparkles, Loader2 } from "lucide-react";
 import { gaugeColor } from "@/modules/assessment-core/presentation/components/gauge";
 import { KpiHelpRubricButtons } from "@/modules/assessment-core/presentation/components/kpi-help-rubric-buttons";
+import {
+  RescoreNotice,
+  useRescore,
+} from "@/modules/assessment-core/presentation/components/rescore-notice";
 
 interface KpiScoreRowRiskProps {
   indicatorId: string;
@@ -55,6 +59,7 @@ export function KpiScoreRowRisk({
   readOnly = false,
 }: KpiScoreRowRiskProps) {
   const [expanded, setExpanded] = useState(false);
+  const { cleared, rescore, forget } = useRescore(score, observation);
   const isAnswered = score !== null;
   const showObservationWarning =
     !readOnly && score !== null && observation.trim().length === 0;
@@ -136,7 +141,7 @@ export function KpiScoreRowRisk({
                     onChange(
                       indicatorId,
                       n,
-                      observation,
+                      rescore(n),
                       riskDescription,
                       riskType,
                       manualCritical
@@ -160,6 +165,22 @@ export function KpiScoreRowRisk({
               );
             })}
           </div>
+          {!readOnly && cleared && (
+            <RescoreNotice
+              cleared={cleared}
+              onRestore={(previous) => {
+                forget();
+                onChange(
+                  indicatorId,
+                  score,
+                  previous,
+                  riskDescription,
+                  riskType,
+                  manualCritical
+                );
+              }}
+            />
+          )}
           <Textarea
             value={observation}
             readOnly={readOnly}
