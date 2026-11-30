@@ -367,6 +367,8 @@
   "app.assessment.organizational.observation": "Observación",
   "app.assessment.organizational.observationPlaceholder": "Justifica la calificación con un dato concreto",
   "app.assessment.organizational.observationRequired": "La observación es obligatoria antes de guardar",
+  "app.assessment.rescore.cleared": "Cambiaste la nota de {{from}} a {{to}}: escribe la observación para la nueva nota.",
+  "app.assessment.rescore.restore": "Recuperar la observación anterior",
   "app.assessment.organizational.offlineQueuedDescription": "Sin conexión — tus respuestas se guardaron en este dispositivo y se sincronizarán automáticamente al recuperar la señal.",
   "app.assessment.organizational.offlineQueuedTitle": "Guardado sin conexión",
   "app.assessment.organizational.pendingSync": "Pendiente de sincronizar",

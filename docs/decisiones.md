@@ -16,6 +16,7 @@
 | No se avanza con KPI pendientes | Evita llegar al final con huecos; guardar a medias sí se puede |
 | Completar revisa contradicciones con IA | Es una ayuda: si falla, no impide completar |
 | Fechas sin hora | En Ecuador se mostraba un día menos |
+| Cambiar una nota ya puesta vacía la observación | Lo escrito justificaba la nota anterior. Un aviso permite recuperarlo si fue un clic equivocado |
 | Pesos con `Number()` | Llegan como texto y se concatenaban: el promedio daba 0 |
 | Variación sobre lo redondeado | «7.0 → 7.1» con «=» no cuadraba |
 | Seis cortes en el historial | Más no caben sin desplazarse |

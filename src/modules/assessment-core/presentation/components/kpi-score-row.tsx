@@ -6,6 +6,7 @@ import { cn } from "@/shared/lib/utils";
 import { AlertTriangle, Sparkles, Loader2 } from "lucide-react";
 import { gaugeColor } from "./gauge";
 import { KpiHelpRubricButtons } from "./kpi-help-rubric-buttons";
+import { RescoreNotice, useRescore } from "./rescore-notice";
 
 interface KpiScoreRowProps {
   indicatorId: string;
@@ -49,6 +50,7 @@ export function KpiScoreRow({
   readOnly = false,
 }: KpiScoreRowProps) {
   const [expanded, setExpanded] = useState(false);
+  const { cleared, rescore, forget } = useRescore(score, observation);
   const isAnswered = score !== null;
   const showObservationWarning =
     !readOnly && score !== null && observation.trim().length === 0;
@@ -125,7 +127,7 @@ export function KpiScoreRow({
                   type="button"
                   disabled={readOnly}
                   onClick={() => {
-                    onChange(indicatorId, n, observation, manualCritical);
+                    onChange(indicatorId, n, rescore(n), manualCritical);
                   }}
                   className={cn(
                     "h-10 w-10 rounded-md text-base font-semibold border transition-all",
@@ -145,6 +147,15 @@ export function KpiScoreRow({
               );
             })}
           </div>
+          {!readOnly && cleared && (
+            <RescoreNotice
+              cleared={cleared}
+              onRestore={(previous) => {
+                forget();
+                onChange(indicatorId, score, previous, manualCritical);
+              }}
+            />
+          )}
           <Textarea
             value={observation}
             readOnly={readOnly}

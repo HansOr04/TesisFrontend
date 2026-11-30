@@ -115,6 +115,9 @@ Ayudas al calificar:
 
   ![Rúbrica de calificación](manual/09-calificar-kpi.jpg)
 
+- Si cambias una nota ya puesta (por ejemplo, de 5 a 9 porque llegaron los
+  documentos), la observación se vacía para que la escribas de nuevo. Si fue un
+  error, pulsa **Recuperar la observación anterior**.
 - **Requiere atención** marca un KPI como crítico aunque su nota sea alta.
 - **Mejorar redacción** propone con IA una versión más clara de tu observación.
   Léela antes de aceptarla.
