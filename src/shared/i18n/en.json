@@ -367,6 +367,8 @@
   "app.assessment.organizational.observation": "Observation",
   "app.assessment.organizational.observationPlaceholder": "Justify the score with a concrete fact",
   "app.assessment.organizational.observationRequired": "Observation is required before saving",
+  "app.assessment.rescore.cleared": "You changed the score from {{from}} to {{to}}: write the observation for the new score.",
+  "app.assessment.rescore.restore": "Restore the previous observation",
   "app.assessment.organizational.offlineQueuedDescription": "No connection — your answers were saved on this device and will sync automatically once you're back online.",
   "app.assessment.organizational.offlineQueuedTitle": "Saved offline",
   "app.assessment.organizational.pendingSync": "Pending sync",
