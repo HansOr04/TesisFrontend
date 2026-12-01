@@ -25,7 +25,6 @@ const row = (status: AssessmentEvaluationStatus) =>
     criticalAlertCount: 0,
   }) as unknown as AssessmentDashboardRow;
 
-// Panel Consolidado: el estado de cada evaluación se lee traducido.
 describe("ConsolidatedTable, evaluation status", () => {
   it.each([
     ["es", "DRAFT", "Borrador"],

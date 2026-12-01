@@ -39,8 +39,8 @@ Notas:
 | `upsertRiskResponses(org, evaluationId, responses, token?)` | función | Califica |
 | `completeRiskEvaluation(org, evaluationId, token?)` | función | Completa |
 | `fetchRiskSummary(org, evaluationId, token?)` | función | Resumen |
-| `RiskToolOrganisationRow` | tipo | Panel general (panel general) |
-| `RiskToolOrganisationsOverview` | tipo |  |
+| `RiskToolOrganisationRow` | tipo | Fila del panel general de Riesgos. `criticalCount` cuenta los riesgos no despreciables que aún no tienen medida. |
+| `RiskToolOrganisationsOverview` | tipo | Panel general de Riesgos. `totalCritical` es la suma de `criticalCount` de todas las organizaciones y alimenta la tarjeta «Riesgos Críticos sin Medida». |
 | `fetchRiskOrganisationsOverview(org, token?)` | función | Panel general |
 | `AssessmentRiskClass` | tipo | Riesgos y plan de mitigación (RF-05/RF-06) |
 | `AssessmentMitigationMeasureData` | tipo |  |
