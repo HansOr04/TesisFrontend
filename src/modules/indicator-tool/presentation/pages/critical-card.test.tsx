@@ -23,7 +23,6 @@ const { queries } = vi.hoisted(() => ({
   },
 }));
 
-// Sin red: los clientes HTTP no intervienen en lo que se prueba.
 vi.mock("@/modules/assessment-core/infrastructure/assessment-api", () => ({
   exportAssessmentDashboard: vi.fn(),
 }));
@@ -66,8 +65,6 @@ const cases: [string, ComponentType, string][] = [
   ["risk", RiskPanelGeneralPage, "Riesgos Críticos sin Medida"],
 ];
 
-// La tarjeta roja debe nombrar lo mismo que cuenta el servidor en cada
-// herramienta: dimensiones, áreas o riesgos que siguen sin medida.
 describe("critical card of the tool lists", () => {
   beforeEach(() => {
     localStorage.clear();

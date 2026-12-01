@@ -7,7 +7,6 @@ const STATUS_KEYS: Record<AssessmentEvaluationStatus, string> = {
   ARCHIVED: "app.assessment.organizational.statusArchived",
 };
 
-/** Clave de traducción del estado de una evaluación (las tres herramientas). */
 export function evaluationStatusKey(
   status: AssessmentEvaluationStatus
 ): string {
