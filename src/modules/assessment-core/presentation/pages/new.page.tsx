@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/modules/auth/application/auth-context";
@@ -28,6 +29,7 @@ import {
 } from "@/modules/assessment-core/infrastructure/assessment-api";
 import { ApplicabilityEditor } from "@/modules/assessment-core/presentation/components/applicability-editor";
 import { useSetPageHeaderName } from "@/shared/components/page-header-context";
+import { coreQueries } from "@/modules/assessment-core/application/core-queries";
 import type {
   CreateAssessmentProfileInput,
   AssessmentAssociationLevel,
@@ -202,6 +204,7 @@ export function AssessmentProfileWizardPage({
   const auth = useAuth();
   const { t } = useTranslation();
   const navigate = useNavigate({ from: "/assessments/new" });
+  const queryClient = useQueryClient();
 
   const org = auth.organisations?.current;
   const token = auth.currentUser?.accessToken;
@@ -530,6 +533,7 @@ export function AssessmentProfileWizardPage({
           refreshedToken
         );
       }
+      void coreQueries.invalidateProfiles(queryClient, org);
 
       if (isEdit) {
         toast({
