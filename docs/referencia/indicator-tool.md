@@ -25,8 +25,8 @@ Campos:
 | Elemento | Tipo | Qué es |
 |---|---|---|
 | `IndicatorToolSlug` | tipo | API de las herramientas basadas en KPI (Organizativa y de Capacidades): las rutas y los contratos son idénticos; solo cambia el segmento de la herramienta y el nombre del segmento de sección (dimensions \| areas). |
-| `IndicatorToolOrganisationRow` | tipo |  |
-| `IndicatorToolOrganisationsOverview` | tipo |  |
+| `IndicatorToolOrganisationRow` | tipo | Fila del panel general de la herramienta. `criticalCount` cuenta las secciones críticas de la organización (promedio ≤ 5), no los KPI críticos. |
+| `IndicatorToolOrganisationsOverview` | tipo | Panel general de la herramienta. `totalCritical` es la suma de `criticalCount` de todas las organizaciones y alimenta la tarjeta roja «Dimensiones Críticas» (Organizativa) o «Áreas Críticas» (Capacidades). |
 | `IndicatorToolMeasure` | tipo |  |
 | `CreateIndicatorToolMeasureInput` | tipo |  |
 | `UpdateIndicatorToolMeasureInput` | tipo |  |

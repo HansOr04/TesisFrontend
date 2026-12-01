@@ -3,6 +3,14 @@
 
 ## Dominio
 
+### evaluation-status.ts
+
+`src/modules/assessment-core/domain/evaluation-status.ts`
+
+| Elemento | Tipo | Qué es |
+|---|---|---|
+| `evaluationStatusKey(status)` | función | Clave de traducción del estado de una evaluación, común a las tres herramientas: «Borrador», «En Progreso», «Completada» y «Archivada». La usan la tabla y el filtro del Panel Consolidado. |
+
 ### kpi-scope.ts
 
 `src/modules/assessment-core/domain/kpi-scope.ts`
