@@ -1,3 +1,5 @@
+import { randomBytes } from "node:crypto";
+
 const BASE = process.env.E2E_API_URL ?? "http://localhost:3200";
 
 export type Herramienta = "organizational" | "capacity" | "risk";
@@ -49,7 +51,7 @@ export const superadmin = { ...SUPERADMIN, nombre: "Administrador Assessment" };
 const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export const unico = (base: string) =>
-  `${base}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  `${base}-${Date.now().toString(36)}${randomBytes(3).toString("hex")}`;
 
 export async function pedir<T = any>(
   metodo: string,
