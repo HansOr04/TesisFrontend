@@ -401,6 +401,17 @@ Campos:
 - `DimensionViewProps.readOnly`: Evaluación completada: los KPI se muestran sin poder editarse.
 - `DimensionViewProps.labels`: Sobrescribe las etiquetas específicas de Organizational ("Dimensión", "KPI completados") para reutilizar este componente en Capacity ("Área") sin duplicarlo.
 
+### wording-proposal.tsx
+
+`src/modules/assessment-core/presentation/components/wording-proposal.tsx`
+
+| Elemento | Tipo | Qué es |
+|---|---|---|
+| `useWordingProposal` | hook | Pide la redacción a la IA y la guarda aparte hasta que el evaluador decide |
+| `ImproveWording` | componente | Botón «Mejorar redacción» y la propuesta, con **Usar esta redacción** y **Descartar** |
+
+La propuesta no toca la observación: el guardado automático solo envía lo aceptado.
+
 ### template-admin.tsx
 
 `src/modules/assessment-core/presentation/components/template-admin.tsx`

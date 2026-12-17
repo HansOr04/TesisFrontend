@@ -1,0 +1,65 @@
+name: assessment-e2e
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: assessment
+      POSTGRES_PASSWORD: assessment
+      POSTGRES_DB: assessment
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U assessment -d assessment"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ${E2E_BACK_DIR:-../../TesisProyectoBack}
+    environment:
+      NODE_ENV: test
+      PORT: 3100
+      DATABASE_URL: postgresql://assessment:assessment@postgres:5432/assessment?schema=public
+      JWT_SECRET: solo-para-pruebas-de-extremo-a-extremo-sin-valor-real
+      JWT_EXPIRES_IN: 24h
+      AI_PROVIDER: gemini
+      GEMINI_API_KEY: ""
+      GOOGLE_OAUTH_CLIENT_ID: cliente-simulado.apps.googleusercontent.com
+    volumes:
+      - ./apoyo/google-simulado.cjs:/e2e/google-simulado.cjs:ro
+      - ../reports/e2e/google:/e2e/google:ro
+    ports:
+      - "127.0.0.1:3200:3100"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3100/health"]
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+    command:
+      [
+        "sh",
+        "-c",
+        "npx prisma migrate deploy && npx prisma db seed && node --require /e2e/google-simulado.cjs dist/main",
+      ]
+
+  frontend:
+    build:
+      context: ..
+      args:
+        VITE_GOOGLE_OAUTH_CLIENT_ID: cliente-simulado.apps.googleusercontent.com
+    ports:
+      - "127.0.0.1:5273:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:80/"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

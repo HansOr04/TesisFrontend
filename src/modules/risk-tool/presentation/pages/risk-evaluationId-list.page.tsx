@@ -110,17 +110,14 @@ export function RiskEvaluationDetailPage() {
           setSavedDraft(initialDraft);
           return;
         }
-        const restored = loadDraft<Record<string, DraftResponseRisk>>(
-          draftKey
-        );
+        const restored = loadDraft<Record<string, DraftResponseRisk>>(draftKey);
         setDraft(restored ? { ...initialDraft, ...restored } : initialDraft);
         setSavedDraft(initialDraft);
         if (
           restored &&
           Object.keys(restored).some(
             (id) =>
-              JSON.stringify(restored[id]) !==
-              JSON.stringify(initialDraft[id])
+              JSON.stringify(restored[id]) !== JSON.stringify(initialDraft[id])
           )
         ) {
           toast({
@@ -244,10 +241,11 @@ export function RiskEvaluationDetailPage() {
   );
 
   const handleImproveObservation = useCallback(
-    async (indicatorId: string) => {
-      if (!org || !token) return;
+    async (indicatorId: string): Promise<string | null> => {
+      if (!org || !token) return null;
       const entry = draft[indicatorId];
-      if (!entry || entry.score == null || !entry.observation.trim()) return;
+      if (!entry || entry.score == null || !entry.observation.trim())
+        return null;
       setImprovingIndicatorId(indicatorId);
       try {
         const refreshedToken = token;
@@ -259,14 +257,7 @@ export function RiskEvaluationDetailPage() {
           entry.observation,
           refreshedToken
         );
-        handleChangeKpi(
-          indicatorId,
-          entry.score,
-          improved,
-          entry.riskDescription,
-          entry.riskType,
-          entry.manualCritical
-        );
+        return improved;
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : "Unknown error";
         toast({
@@ -274,11 +265,12 @@ export function RiskEvaluationDetailPage() {
           description: message,
           variant: "destructive",
         });
+        return null;
       } finally {
         setImprovingIndicatorId(null);
       }
     },
-    [org, token, draft, evaluationId, handleChangeKpi, t]
+    [org, token, draft, evaluationId, t]
   );
 
   const savePrinciple = useCallback(
@@ -395,8 +387,8 @@ export function RiskEvaluationDetailPage() {
         entry.score !== saved?.score ||
         entry.observation !== saved?.observation ||
         entry.manualCritical !== saved?.manualCritical ||
-          entry.riskDescription !== saved?.riskDescription ||
-          entry.riskType !== saved?.riskType
+        entry.riskDescription !== saved?.riskDescription ||
+        entry.riskType !== saved?.riskType
     );
     const incomplete = entries.some(
       ({ entry }) => !entry.observation.trim() || !entry.riskDescription.trim()
@@ -516,7 +508,7 @@ export function RiskEvaluationDetailPage() {
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
-        <div className="flex-1 flex items-center justify-between">
+        <div className="flex-1 flex flex-wrap items-center justify-between gap-2">
           <div>
             <span
               className="text-lg font-bold"
@@ -563,15 +555,13 @@ export function RiskEvaluationDetailPage() {
               responses={draft}
               t={t}
               onChangeKpi={handleChangeKpi}
-              onImproveObservation={(indicatorId) =>
-                void handleImproveObservation(indicatorId)
-              }
+              onImproveObservation={handleImproveObservation}
               improvingIndicatorId={improvingIndicatorId}
               readOnly={readOnly}
             />
           )}
 
-          <div className="flex items-center justify-between mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mt-6">
             <span className="text-xs text-muted-foreground">
               {readOnly
                 ? t("app.assessment.history.readOnlyNotice", {
@@ -590,7 +580,7 @@ export function RiskEvaluationDetailPage() {
                       ? `${t("app.assessment.organizational.autoSaved")} ${lastSaved.toLocaleTimeString()}`
                       : null}
             </span>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {principleIndex > 0 && (
                 <Button
                   variant="outline"

@@ -119,8 +119,9 @@ Ayudas al calificar:
   documentos), la observación se vacía para que la escribas de nuevo. Si fue un
   error, pulsa **Recuperar la observación anterior**.
 - **Requiere atención** marca un KPI como crítico aunque su nota sea alta.
-- **Mejorar redacción** propone con IA una versión más clara de tu observación.
-  Léela antes de aceptarla.
+- **Mejorar redacción** propone con IA una versión más clara, debajo de tu
+  observación. Léela y pulsa **Usar esta redacción** o **Descartar**: mientras no la
+  aceptes, se conserva lo que escribiste.
 
 **Guardado.** Se guarda solo; al terminar aparece «Guardado». Si se va internet,
 las respuestas quedan en el dispositivo («Guardado sin conexión») y se envían al
