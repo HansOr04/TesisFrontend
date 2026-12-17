@@ -23,7 +23,7 @@ interface PrincipleViewProps {
     riskType: string,
     manualCritical: boolean
   ) => void;
-  onImproveObservation?: (indicatorId: string) => void;
+  onImproveObservation?: (indicatorId: string) => Promise<string | null>;
   improvingIndicatorId?: string | null;
   readOnly?: boolean;
 }
@@ -74,9 +74,7 @@ export function PrincipleView({
             onChange={onChangeKpi}
             onImproveObservation={
               onImproveObservation
-                ? () => {
-                    onImproveObservation(indicator.id);
-                  }
+                ? () => onImproveObservation(indicator.id)
                 : undefined
             }
             improvingObservation={improvingIndicatorId === indicator.id}

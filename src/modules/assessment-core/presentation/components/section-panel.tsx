@@ -19,7 +19,7 @@ interface DimensionViewProps {
     observation: string,
     manualCritical: boolean
   ) => void;
-  onImproveObservation?: (indicatorId: string) => void;
+  onImproveObservation?: (indicatorId: string) => Promise<string | null>;
   improvingIndicatorId?: string | null;
   readOnly?: boolean;
   labels?: { dimension: string; indicatorsCompleted: string };
@@ -75,9 +75,7 @@ export function DimensionView({
             onChange={onChangeKpi}
             onImproveObservation={
               onImproveObservation
-                ? () => {
-                    onImproveObservation(indicator.id);
-                  }
+                ? () => onImproveObservation(indicator.id)
                 : undefined
             }
             improvingObservation={improvingIndicatorId === indicator.id}

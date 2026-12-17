@@ -505,7 +505,11 @@ export function AssessmentProfileWizardPage({
         country,
         yearStarted: yearStarted ? Number(yearStarted) : undefined,
         memberCount: memberCountNum,
-        contactPhone: contactPhone || undefined,
+        contactPhone: phoneNationalDigits
+          ? contactPhone
+          : profileId
+            ? null
+            : undefined,
         contactEmail: contactEmail || undefined,
         mainActivity: mainActivity || undefined,
         mainProduct,

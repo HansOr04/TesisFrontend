@@ -50,7 +50,7 @@ export interface CreateAssessmentProfileInput {
   mainMarkets?: string;
   legalRep?: string;
   contactEmail?: string;
-  contactPhone?: string;
+  contactPhone?: string | null;
   evaluatorId?: string | null;
   confidential?: boolean;
   parentProfileId?: string;
