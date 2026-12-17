@@ -4,3 +4,5 @@ dist
 .DS_Store
 .tanstack
 *.local
+e2e
+reports

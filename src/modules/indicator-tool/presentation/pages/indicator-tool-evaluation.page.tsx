@@ -108,8 +108,7 @@ export function IndicatorToolEvaluationPage({ def }: { def: IndicatorToolUi }) {
           restored &&
           Object.keys(restored).some(
             (id) =>
-              JSON.stringify(restored[id]) !==
-              JSON.stringify(initialDraft[id])
+              JSON.stringify(restored[id]) !== JSON.stringify(initialDraft[id])
           )
         ) {
           toast({
@@ -225,10 +224,11 @@ export function IndicatorToolEvaluationPage({ def }: { def: IndicatorToolUi }) {
   );
 
   const handleImproveObservation = useCallback(
-    async (indicatorId: string) => {
-      if (!org || !token) return;
+    async (indicatorId: string): Promise<string | null> => {
+      if (!org || !token) return null;
       const entry = draft[indicatorId];
-      if (!entry || entry.score == null || !entry.observation.trim()) return;
+      if (!entry || entry.score == null || !entry.observation.trim())
+        return null;
       setImprovingIndicatorId(indicatorId);
       try {
         const refreshedToken = token;
@@ -240,12 +240,7 @@ export function IndicatorToolEvaluationPage({ def }: { def: IndicatorToolUi }) {
           entry.observation,
           refreshedToken
         );
-        handleChangeKpi(
-          indicatorId,
-          entry.score,
-          improved,
-          entry.manualCritical
-        );
+        return improved;
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : "Unknown error";
         toast({
@@ -253,11 +248,12 @@ export function IndicatorToolEvaluationPage({ def }: { def: IndicatorToolUi }) {
           description: message,
           variant: "destructive",
         });
+        return null;
       } finally {
         setImprovingIndicatorId(null);
       }
     },
-    [def, org, token, draft, evaluationId, handleChangeKpi, t]
+    [def, org, token, draft, evaluationId, t]
   );
 
   const saveDimension = useCallback(
@@ -361,9 +357,7 @@ export function IndicatorToolEvaluationPage({ def }: { def: IndicatorToolUi }) {
         entry.observation !== saved?.observation ||
         entry.manualCritical !== saved?.manualCritical
     );
-    const incomplete = entries.some(
-      ({ entry }) => !entry.observation.trim()
-    );
+    const incomplete = entries.some(({ entry }) => !entry.observation.trim());
     if (!changed || incomplete) return;
     const pendingDraft = draft;
     const timer = window.setTimeout(() => {
@@ -480,7 +474,7 @@ export function IndicatorToolEvaluationPage({ def }: { def: IndicatorToolUi }) {
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
-        <div className="flex-1 flex items-center justify-between">
+        <div className="flex-1 flex flex-wrap items-center justify-between gap-2">
           <div>
             <span
               className="text-lg font-bold"
@@ -527,9 +521,7 @@ export function IndicatorToolEvaluationPage({ def }: { def: IndicatorToolUi }) {
               responses={draft}
               t={t}
               onChangeKpi={handleChangeKpi}
-              onImproveObservation={(indicatorId) =>
-                void handleImproveObservation(indicatorId)
-              }
+              onImproveObservation={handleImproveObservation}
               improvingIndicatorId={improvingIndicatorId}
               readOnly={readOnly}
               labels={{
@@ -539,7 +531,7 @@ export function IndicatorToolEvaluationPage({ def }: { def: IndicatorToolUi }) {
             />
           )}
 
-          <div className="flex items-center justify-between mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mt-6">
             <span className="text-xs text-muted-foreground">
               {readOnly
                 ? t("app.assessment.history.readOnlyNotice", {
@@ -558,7 +550,7 @@ export function IndicatorToolEvaluationPage({ def }: { def: IndicatorToolUi }) {
                       ? `${t(`${def.i18n}.autoSaved`)} ${lastSaved.toLocaleTimeString()}`
                       : null}
             </span>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {dimensionIndex > 0 && (
                 <Button
                   variant="outline"

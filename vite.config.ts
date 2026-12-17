@@ -56,6 +56,7 @@ export default defineConfig({
       exclude: [
         "src/**/*.test.{ts,tsx}",
         "src/test-setup.ts",
+        "src/test-helpers/**",
         "src/routeTree.gen.ts",
       ],
       reporter: ["text-summary", "lcov", "json-summary"],

@@ -11,5 +11,6 @@ tsconfig.tsbuildinfo
 
 .stryker-tmp/
 reports/mutation/
+reports/e2e/
 coverage/
 stryker.ci.json

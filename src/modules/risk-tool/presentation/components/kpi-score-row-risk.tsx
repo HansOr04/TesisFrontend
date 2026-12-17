@@ -1,16 +1,19 @@
 import { useState } from "react";
 import { Textarea } from "@/shared/ui/textarea";
 import { Input } from "@/shared/ui/input";
-import { Button } from "@/shared/ui/button";
 import { Switch } from "@/shared/ui/switch";
 import { cn } from "@/shared/lib/utils";
-import { AlertTriangle, Sparkles, Loader2 } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { gaugeColor } from "@/modules/assessment-core/presentation/components/gauge";
 import { KpiHelpRubricButtons } from "@/modules/assessment-core/presentation/components/kpi-help-rubric-buttons";
 import {
   RescoreNotice,
   useRescore,
 } from "@/modules/assessment-core/presentation/components/rescore-notice";
+import {
+  ImproveWording,
+  useWordingProposal,
+} from "@/modules/assessment-core/presentation/components/wording-proposal";
 
 interface KpiScoreRowRiskProps {
   indicatorId: string;
@@ -33,7 +36,7 @@ interface KpiScoreRowRiskProps {
     riskType: string,
     manualCritical: boolean
   ) => void;
-  onImproveObservation?: () => void;
+  onImproveObservation?: () => Promise<string | null>;
   improvingObservation?: boolean;
   readOnly?: boolean;
 }
@@ -60,6 +63,7 @@ export function KpiScoreRowRisk({
 }: KpiScoreRowRiskProps) {
   const [expanded, setExpanded] = useState(false);
   const { cleared, rescore, forget } = useRescore(score, observation);
+  const wording = useWordingProposal(onImproveObservation, score);
   const isAnswered = score !== null;
   const showObservationWarning =
     !readOnly && score !== null && observation.trim().length === 0;
@@ -230,26 +234,23 @@ export function KpiScoreRowRisk({
             onImproveObservation &&
             score !== null &&
             observation.trim().length > 0 && (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="h-8 px-2 text-sm text-muted-foreground"
-                disabled={improvingObservation}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onImproveObservation();
+              <ImproveWording
+                proposal={wording.proposal}
+                improving={improvingObservation}
+                onRequest={() => void wording.request()}
+                onAccept={(text) => {
+                  wording.discard();
+                  onChange(
+                    indicatorId,
+                    score,
+                    text,
+                    riskDescription,
+                    riskType,
+                    manualCritical
+                  );
                 }}
-              >
-                {improvingObservation ? (
-                  <Loader2 className="h-4 w-4 mr-1 animate-spin" />
-                ) : (
-                  <Sparkles className="h-4 w-4 mr-1" />
-                )}
-                {improvingObservation
-                  ? t("app.assessment.organizational.improvingObservation")
-                  : t("app.assessment.organizational.improveObservation")}
-              </Button>
+                onDiscard={wording.discard}
+              />
             )}
           {showObservationWarning && (
             <p
